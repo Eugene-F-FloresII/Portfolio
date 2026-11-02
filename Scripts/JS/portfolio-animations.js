@@ -405,7 +405,7 @@
             const engineBadge = metaParts[0] || 'Game Project';
             const eyebrowText = (metaParts.slice(1).join(' · ') || 'FEATURED PROJECT').toUpperCase();
 
-            const slide = document.createElement('article');
+            const slide = document.createElement('div');
             slide.className = 'hero-project-slide';
             slide.id = `hero-project-slide-${index + 1}`;
             slide.setAttribute('role', 'group');
@@ -541,11 +541,33 @@
         }
     };
 
+    const initEmailCopy = () => {
+        const copyBtn = document.getElementById('footer-copy-email');
+        const badge = document.getElementById('footer-copy-feedback');
+        if (!copyBtn || !badge) return;
+
+        copyBtn.addEventListener('click', async () => {
+            const email = 'eFloresii@outlook.com';
+            try {
+                await navigator.clipboard.writeText(email);
+                badge.textContent = 'Copied!';
+                badge.classList.add('copied');
+                setTimeout(() => {
+                    badge.textContent = 'Copy';
+                    badge.classList.remove('copied');
+                }, 2000);
+            } catch {
+                window.location.href = `mailto:${email}`;
+            }
+        });
+    };
+
     const initPortfolio = () => {
         initMobileNavigation();
         initExperienceCarousel();
         initHeroProjectSlideshow();
         initProjectFilters();
+        initEmailCopy();
     };
 
     if (document.readyState === 'loading') {
