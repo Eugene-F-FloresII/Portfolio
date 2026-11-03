@@ -46,15 +46,14 @@
                     <p class="hero-summary">I build responsive player mechanics and scalable game systems in C# across Unity and Godot. From a commercial Steam release to award-winning jam titles, I focus on clean object-oriented architecture, state machines, and satisfying game feel.</p>
 
                     <div class="role-carousel" id="hero-role-carousel" role="region" aria-label="Experience highlights" aria-roledescription="carousel" data-source="#experience-entries" data-interval="7000">
-                        <div class="role-slides" id="hero-role-slides" aria-live="off"></div>
-                        <div class="carousel-controls-row">
+                        <div class="role-slide-row">
+                            <div class="role-slides" id="hero-role-slides" aria-live="off"></div>
+                            <button class="carousel-control role-next-arrow" type="button" data-carousel-action="next" aria-label="Show next experience">
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                        <div class="carousel-controls-row role-controls-row">
                             <div class="carousel-indicators" id="hero-role-indicators" role="group" aria-label="Choose an experience highlight"></div>
-                            <div class="carousel-navigation">
-                                <span class="code-text slide-count" id="hero-role-count" aria-hidden="true">1 / 5</span>
-                                <button class="carousel-control" type="button" data-carousel-action="previous" aria-label="Show previous experience">←</button>
-                                <button class="carousel-control" type="button" data-carousel-action="next" aria-label="Show next experience">→</button>
-                                <button class="carousel-control carousel-toggle" type="button" data-carousel-action="toggle" aria-label="Pause experience highlights" aria-pressed="false">Pause</button>
-                            </div>
                         </div>
                         <p class="visually-hidden" id="hero-role-announcement" aria-live="polite" aria-atomic="true"></p>
                     </div>
@@ -83,14 +82,14 @@
                             </div>
                         </div>
                     </div>
-                    <div class="carousel-controls-row hero-project-controls">
-                        <div class="carousel-indicators" id="hero-project-indicators" role="group" aria-label="Choose a project"></div>
-                        <div class="carousel-navigation">
-                            <span class="code-text slide-count" id="hero-project-count" aria-hidden="true">1 / 10</span>
-                            <button class="carousel-control" type="button" data-carousel-action="previous" aria-label="Show previous project">←</button>
-                            <button class="carousel-control" type="button" data-carousel-action="next" aria-label="Show next project">→</button>
-                            <button class="carousel-control carousel-toggle" type="button" data-carousel-action="toggle" aria-label="Pause projects slideshow" aria-pressed="false">Pause</button>
-                        </div>
+                    <div class="hero-project-media-overlay">
+                        <button class="carousel-control hero-media-arrow hero-media-arrow--prev" type="button" data-carousel-action="previous" aria-label="Show previous project">
+                            <span aria-hidden="true">←</span>
+                        </button>
+                        <button class="carousel-control hero-media-arrow hero-media-arrow--next" type="button" data-carousel-action="next" aria-label="Show next project">
+                            <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="carousel-indicators hero-media-indicators" id="hero-project-indicators" role="group" aria-label="Choose a project"></div>
                     </div>
                     <p class="visually-hidden" id="hero-project-announcement" aria-live="polite" aria-atomic="true"></p>
                 </div>

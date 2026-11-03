@@ -34,11 +34,8 @@
         const source = document.querySelector(carousel.dataset.source || '#experience-entries');
         const track = carousel.querySelector('#hero-role-slides');
         const indicators = carousel.querySelector('#hero-role-indicators');
-        const counter = carousel.querySelector('#hero-role-count');
         const announcement = carousel.querySelector('#hero-role-announcement');
-        const previous = carousel.querySelector('[data-carousel-action="previous"]');
         const next = carousel.querySelector('[data-carousel-action="next"]');
-        const toggle = carousel.querySelector('[data-carousel-action="toggle"]');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const interval = Math.max(1000, Number(carousel.dataset.interval) || 7000);
 
@@ -46,7 +43,6 @@
 
         let slides = [];
         let activeIndex = 0;
-        let pausedByUser = reducedMotion.matches;
         let hovered = false;
         let focused = false;
         let inView = false;
@@ -60,7 +56,6 @@
         };
 
         const canAutoplay = () => (
-            !pausedByUser &&
             !reducedMotion.matches &&
             !hovered &&
             !focused &&
@@ -68,30 +63,11 @@
             slides.length > 1
         );
 
-        const updatePlaybackControl = () => {
-            if (!toggle) return;
-
-            const isPaused = pausedByUser || reducedMotion.matches;
-            toggle.textContent = isPaused ? 'Play' : 'Pause';
-            toggle.setAttribute('aria-pressed', String(isPaused));
-            toggle.setAttribute(
-                'aria-label',
-                reducedMotion.matches
-                    ? 'Autoplay disabled by reduced motion; navigate experience highlights manually'
-                    : `${isPaused ? 'Play' : 'Pause'} experience highlights`
-            );
-            toggle.title = reducedMotion.matches
-                ? 'Autoplay is disabled by reduced motion; manual controls remain available'
-                : `${isPaused ? 'Play' : 'Pause'} experience highlights`;
-            toggle.disabled = slides.length < 2 || reducedMotion.matches;
-        };
-
         const scheduleAutoplay = () => {
             stopTimer();
             if (canAutoplay()) {
                 timer = window.setInterval(() => move(1, false), interval);
             }
-            updatePlaybackControl();
         };
 
         const renderActiveSlide = (announceChange = false) => {
@@ -107,10 +83,6 @@
                     `Go to experience ${index + 1}: ${slides[index]?.dataset.slideTitle || ''}`
                 );
             });
-
-            if (counter) {
-                counter.textContent = slides.length ? `${activeIndex + 1} / ${slides.length}` : '0 / 0';
-            }
 
             if (announceChange && announcement && slides[activeIndex]) {
                 announcement.textContent = `Experience ${activeIndex + 1} of ${slides.length}: ${slides[activeIndex].dataset.slideTitle}.`;
@@ -182,19 +154,11 @@
                 track.append(emptyState);
             }
 
-            if (previous) previous.disabled = slides.length < 2;
             if (next) next.disabled = slides.length < 2;
             renderActiveSlide(false);
         };
 
-        previous?.addEventListener('click', () => move(-1));
         next?.addEventListener('click', () => move(1));
-        toggle?.addEventListener('click', () => {
-            if (!reducedMotion.matches) {
-                pausedByUser = !pausedByUser;
-                scheduleAutoplay();
-            }
-        });
 
         carousel.addEventListener('mouseenter', () => {
             hovered = true;
@@ -226,8 +190,7 @@
             }
         });
 
-        const handleMotionPreference = (event) => {
-            if (event.matches) pausedByUser = true;
+        const handleMotionPreference = () => {
             scheduleAutoplay();
         };
         if (typeof reducedMotion.addEventListener === 'function') {
@@ -299,11 +262,9 @@
         const source = document.querySelector(carousel.dataset.source || '#project-index');
         const track = carousel.querySelector('#hero-project-slides');
         const indicators = carousel.querySelector('#hero-project-indicators');
-        const counter = carousel.querySelector('#hero-project-count');
         const announcement = carousel.querySelector('#hero-project-announcement');
         const previous = carousel.querySelector('[data-carousel-action="previous"]');
         const next = carousel.querySelector('[data-carousel-action="next"]');
-        const toggle = carousel.querySelector('[data-carousel-action="toggle"]');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const interval = Math.max(2000, Number(carousel.dataset.interval) || 6000);
 
@@ -311,7 +272,6 @@
 
         let slides = [];
         let activeIndex = 0;
-        let pausedByUser = reducedMotion.matches;
         let hovered = false;
         let focused = false;
         let inView = false;
@@ -325,7 +285,6 @@
         };
 
         const canAutoplay = () => (
-            !pausedByUser &&
             !reducedMotion.matches &&
             !hovered &&
             !focused &&
@@ -333,36 +292,24 @@
             slides.length > 1
         );
 
-        const updatePlaybackControl = () => {
-            if (!toggle) return;
-
-            const isPaused = pausedByUser || reducedMotion.matches;
-            toggle.textContent = isPaused ? 'Play' : 'Pause';
-            toggle.setAttribute('aria-pressed', String(isPaused));
-            toggle.setAttribute(
-                'aria-label',
-                reducedMotion.matches
-                    ? 'Autoplay disabled by reduced motion; navigate projects manually'
-                    : `${isPaused ? 'Play' : 'Pause'} projects slideshow`
-            );
-            toggle.title = reducedMotion.matches
-                ? 'Autoplay is disabled by reduced motion; manual controls remain available'
-                : `${isPaused ? 'Play' : 'Pause'} projects slideshow`;
-            toggle.disabled = slides.length < 2 || reducedMotion.matches;
-        };
-
         const scheduleAutoplay = () => {
             stopTimer();
             if (canAutoplay()) {
                 timer = window.setInterval(() => move(1, false), interval);
             }
-            updatePlaybackControl();
         };
 
         const renderActiveSlide = (announceChange = false) => {
+            const hadSlideFocus = track.contains(document.activeElement);
+
             slides.forEach((slide, index) => {
                 slide.hidden = index !== activeIndex;
             });
+
+            if (hadSlideFocus && slides[activeIndex]) {
+                const nextLink = slides[activeIndex].querySelector('a.feature-art-link, a.text-link');
+                nextLink?.focus({ preventScroll: true });
+            }
 
             [...indicators.children].forEach((indicator, index) => {
                 const isCurrent = index === activeIndex;
@@ -372,10 +319,6 @@
                     `Go to project ${index + 1}: ${slides[index]?.dataset.slideTitle || ''}`
                 );
             });
-
-            if (counter) {
-                counter.textContent = slides.length ? `${activeIndex + 1} / ${slides.length}` : '0 / 0';
-            }
 
             if (announceChange && announcement && slides[activeIndex]) {
                 announcement.textContent = `Project ${activeIndex + 1} of ${slides.length}: ${slides[activeIndex].dataset.slideTitle}.`;
@@ -471,12 +414,6 @@
 
         previous?.addEventListener('click', () => move(-1));
         next?.addEventListener('click', () => move(1));
-        toggle?.addEventListener('click', () => {
-            if (!reducedMotion.matches) {
-                pausedByUser = !pausedByUser;
-                scheduleAutoplay();
-            }
-        });
 
         const hasHoverSupport = window.matchMedia('(hover: hover)');
         carousel.addEventListener('mouseenter', () => {
@@ -513,8 +450,7 @@
             }
         });
 
-        const handleMotionPreference = (event) => {
-            if (event.matches) pausedByUser = true;
+        const handleMotionPreference = () => {
             scheduleAutoplay();
         };
         if (typeof reducedMotion.addEventListener === 'function') {
